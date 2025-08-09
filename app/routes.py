@@ -1,7 +1,6 @@
-from flask import Flask, request, jsonify
+from flask import Blueprint, jsonify, request
 
-app = Flask(__name__)
-
+main = Blueprint('main', __name__)
 @app.route('/hello', methods=['GET'])
 def hello():
     return jsonify({"message": "Hello"})
@@ -15,6 +14,3 @@ def greet():
 def echo():
     data = request.get_json()
     return jsonify({"sent": data})
-
-if __name__ == '__main__':
-    app.run(debug=True)
